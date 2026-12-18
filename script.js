@@ -1,59 +1,47 @@
-'use strict';
-
-// Start only visible demonstration videos; respect reduced-motion preferences.
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const autoVideos = [...document.querySelectorAll('video[data-autoplay]')];
-const manuallyPaused = new WeakSet();
-const visibleVideos = new Set();
-autoVideos.forEach(video => {
-  video.addEventListener('pointerdown', () => manuallyPaused.add(video));
-  video.addEventListener('keydown', () => manuallyPaused.add(video));
+const videos = [...document.querySelectorAll('video')];
+const motion = document.getElementById('motion');
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const visible = new Set();
+const manual = new Set();
+function update() {
+  const label = paused ? 'Play videos' : 'Pause videos';
+  motion.title = label;
+  motion.setAttribute('aria-label', label);
+  motion.querySelector('path').setAttribute('d', paused ? 'M5 3l11 7-11 7z' : 'M5 3h3v14H5zm7 0h3v14h-3z');
+  videos.forEach(video => {
+    if (!visible.has(video) || paused || document.hidden) video.pause();
+    else if (!manual.has(video)) video.play().catch(() => {});
+  });
+}
+motion.hidden = false;
+motion.addEventListener('click', () => {
+  paused = !paused;
+  manual.clear();
+  update();
 });
-function updatePlayback(video) {
-  if (document.hidden || reducedMotion.matches || !visibleVideos.has(video)) {
-    video.pause();
-  } else if (!manuallyPaused.has(video)) {
-    video.play().catch(() => { /* Native controls remain available. */ });
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.intersectionRatio >= .25) visible.add(entry.target);
+    else visible.delete(entry.target);
   }
-}
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(({target, isIntersecting}) => {
-      if (isIntersecting) visibleVideos.add(target);
-      else visibleVideos.delete(target);
-      updatePlayback(target);
-    });
-  }, {threshold: 0.35});
-  autoVideos.forEach(video => observer.observe(video));
-}
-document.addEventListener('visibilitychange', () => autoVideos.forEach(updatePlayback));
-reducedMotion.addEventListener('change', () => autoVideos.forEach(updatePlayback));
-
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-function selectTab(tab, focus = false) {
-  tabs.forEach(item => {
-    const active = item === tab;
-    item.setAttribute('aria-selected', String(active));
-    item.tabIndex = active ? 0 : -1;
-    const panel = document.getElementById(item.getAttribute('aria-controls'));
-    panel.hidden = !active;
-    if (!active) panel.querySelectorAll('video').forEach(video => video.pause());
+  update();
+}, { threshold: [0, .25] });
+videos.forEach(video => {
+  video.addEventListener('pause', () => {
+    if (visible.has(video) && !paused && !document.hidden) manual.add(video);
   });
-  if (focus) tab.focus();
-}
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectTab(tab));
-  tab.addEventListener('keydown', event => {
-    let next;
-    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-    if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-    if (event.key === 'Home') next = 0;
-    if (event.key === 'End') next = tabs.length - 1;
-    if (next !== undefined) { event.preventDefault(); selectTab(tabs[next], true); }
-  });
+  video.addEventListener('play', () => manual.delete(video));
+  observer.observe(video);
 });
-document.querySelectorAll('details').forEach(details => {
-  details.addEventListener('toggle', () => {
-    if (!details.open) details.querySelectorAll('video').forEach(video => video.pause());
+document.addEventListener('visibilitychange', update);
+const links = [...document.querySelectorAll('nav a')];
+function currentSection() {
+  const active = links.filter(link => document.querySelector(link.hash).getBoundingClientRect().top < window.innerHeight * .4).pop();
+  links.forEach(link => {
+    if (link === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   });
-});
+}
+window.addEventListener('scroll', currentSection, { passive: true });
+currentSection();
+update();

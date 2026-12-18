@@ -8,28 +8,32 @@
 <meta name="description" content="CableTac studies when touch improves cable routing, from calibrated simulation and demonstration reuse to robot experiments.">
 <title>CableTac — Scalable Visuo-Tactile Learning for Cable Routing</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="research.css?v=1218b">
-<script src="script.js?v=1218b" defer></script>
+<link rel="preload" href="assets/fonts/nvidia-sans/NVIDIASans_Rg.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/nvidia-sans/NVIDIASans_Bd.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="research.css?v=1218c">
+<script src="script.js?v=1218c" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a class="logo" href="#top">Cable<span>Tac</span></a>
+<header><div class="wrap">
 <nav aria-label="Page navigation"><a href="#method">Simulation</a><a href="#data">Data</a><a href="#touch">Touch</a><a href="#results">Results</a></nav>
-<button aria-label="Pause videos" title="Pause videos" id="motion" hidden><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5 3h3v14H5zm7 0h3v14h-3z"/></svg></button>
+
 </div></header>
 <main id="main">
+<div class="wrap masthead">
+<h1>CableTac: Scalable <span style="white-space:nowrap">Visuo-Tactile</span> Learning for Cable Routing</h1>
+<p class="anon">Anonymous Authors</p>
+<div class="actions"><a href="#routing"><span aria-hidden="true">▷</span> Watch results</a><a href="#method">Explore method</a><button aria-label="Pause videos" title="Pause videos" id="motion" hidden><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5 3h3v14H5zm7 0h3v14h-3z"/></svg></button></div>
+</div>
 <div class="wrap hero">
-<h1><strong>Cable<span>Tac</span></strong>Scalable Visuo-Tactile Learning for Cable Routing</h1>
-<p class="anon">Anonymous authors</p>
 <div id="routing" class="pair">
 <figure><figcaption>Simulation <small>1×</small></figcaption><video muted playsinline loop controls aria-label="Simulated Y-clip routing with a USB cable" style="aspect-ratio:4/3" preload="metadata" poster="assets/film/simulation.jpg" src="assets/film/simulation.mp4"></video></figure>
 <figure><figcaption>Real robot <small>5×</small></figcaption><video muted playsinline loop controls aria-label="Real robot routing a cable through a Y-clip" style="aspect-ratio:4/3" preload="metadata" poster="assets/film/hardware.jpg" src="assets/film/hardware.mp4"></video></figure>
 </div>
-<p class="lead">Vision shows where the cable bends. Touch reveals how it moves in the gripper. We study when combining the two helps a robot route a cable.</p>
-<dl><div><dt>90 → 4,500</dt><dd>Human demos to simulated trajectories</dd></div><div><dt>+9.0 pp</dt><dd>Mean gain from touch on Y-clips</dd></div><div><dt>63% → 89%</dt><dd>Hard cable, Y-clip · strict success after RL</dd></div></dl>
+<p class="lead">Vision tracks the cable as it bends. Touch reveals how it moves inside the gripper.</p>
+<div class="overview"><p><strong>CableTac</strong> combines GPU cable simulation, tactile sensing and human demonstrations to teach robots to route cables through clips and around pegs. We test when touch helps across three cable types and three fixtures.</p><dl><div><dt>90 → 4,500</dt><dd>Human demos to simulated trajectories</dd></div><div><dt>+9.0 pp</dt><dd>Mean gain from touch on Y-clips</dd></div><div><dt>63% → 89%</dt><dd>Hard cable, Y-clip · strict success after RL</dd></div></dl></div>
 </div>
 <section id="method"><div class="wrap">
-<p class="kicker">01 &nbsp; Simulation fidelity</p>
 <h2>How closely does simulation match real contact?</h2>
 <p class="intro">We calibrate GPU cable dynamics against filmed releases and compare simulated fingertip signals with real GelSight recordings.</p>
 <div class="pair top" id="calibration">
@@ -43,7 +47,6 @@
 <figure><figcaption>Marker motion</figcaption><video muted playsinline loop controls preload="none" poster="assets/calibration-markers.jpg" src="assets/calibration-markers.mp4" aria-label="Marker calibration"></video></figure></div></details>
 </div></section>
 <section id="data"><div class="wrap">
-<p class="kicker">02 &nbsp; Demonstration efficiency</p>
 <h2>How far can ten demonstrations go?</h2>
 <p class="intro">For each cable and fixture, we replay ten human demonstrations at new fixture poses. The cable deforms in simulation, and successful trajectories become new replay sources.</p>
 <figure><video muted playsinline loop controls aria-label="Three human demonstrations replayed with synchronized wrist views" style="aspect-ratio:3/1" preload="none" poster="assets/film/sources.jpg" src="assets/film/sources.mp4"></video>
@@ -52,7 +55,6 @@
 <details><summary>Explore collection time and success by dataset size</summary><a href="assets/data-scaling-2026.jpg"><img src="assets/data-scaling-2026.jpg" alt="Collection time and marker policy success across dataset sizes under loose and strict criteria" loading="lazy"></a></details>
 </div></section>
 <section id="touch"><div class="wrap">
-<p class="kicker">03 &nbsp; Sensing</p>
 <h2>When does touch help?</h2>
 <p class="intro">Adding marker feedback improves Y-clip success by 9.0 percentage points on average, with little change on the round peg. The largest gains occur at steep fixture angles.</p>
 <figure class="example"><figcaption class="two"><span>Vision only</span><span>Vision + touch</span></figcaption>
@@ -61,11 +63,10 @@
 <details><summary>Explore tactile gains across six factors and three training seeds</summary><a href="assets/tactile-gains-2026.jpg"><img src="assets/tactile-gains-2026.jpg" alt="Marker policy gains by cable, fixture, metric, yaw, inputs and initialization over three training seeds" loading="lazy"></a></details>
 </div></section>
 <section id="results"><div class="wrap">
-<p class="kicker">04 &nbsp; Skill learning and transfer</p>
 <h2>Can reinforcement learning improve precise insertion?</h2>
 <p class="intro">A diffusion policy learns from generated trajectories and predicts future touch during training. We then refine its actions in simulation with DPPO. On the hard cable, strict Y-clip success rises by 26 percentage points.</p>
-<div class="pair final">
-<figure><video muted playsinline loop controls aria-label="Continuous simulated routing from a Y-clip past a peg to a U-clip at three times speed" style="aspect-ratio:872/810" preload="none" poster="assets/film/route.jpg" src="assets/film/route.mp4"></video><figcaption>Continuous routing in simulation <small>3×</small></figcaption></figure>
+<div class="final">
+<figure><figcaption>Compositional routing <small>3×</small></figcaption><video muted playsinline loop controls aria-label="Three simulated Y-clip, round peg and U-clip routing attempts with wrist and tactile views at three times speed" style="aspect-ratio:4/3" preload="none" poster="assets/film/route.jpg?v=3attempts" src="assets/film/route.mp4?v=3attempts"></video><p>Three attempts on the same route. The robot routes the cable through a Y-clip, around a round peg and into a U-clip.</p></figure>
 <div><table><caption>Simulated success by task</caption><thead><tr><th scope="col">Cable / fixture</th><th scope="col">Pretrained</th><th scope="col">After RL</th></tr></thead>
 <tbody><tr><th scope="row">Soft / U-clip</th><td>89%</td><td>98%</td></tr><tr><th scope="row">Soft / Y-clip</th><td>80%</td><td>95%</td></tr><tr><th scope="row">Medium / U-clip</th><td>88%</td><td>96%</td></tr><tr><th scope="row">Hard / Y-clip (strict)</th><td>63%</td><td>89%</td></tr></tbody></table>
 <p>Each rate measures one fixture. Strict insertion requires three points along the cable to sit inside the slot.</p>

@@ -3,82 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CableTac: scalable visuo-tactile learning for cable routing. Anonymous supplementary material.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="CableTac: Scalable Visuo-Tactile Learning for Cable Routing. Calibrated simulation, scalable demonstrations, and learning with touch.">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <title>CableTac — Scalable Visuo-Tactile Learning for Cable Routing</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=purple-2">
-  <link rel="stylesheet" href="research.css?v=green-6">
-  <script src="script.js?v=purple-2" defer></script>
+  <link rel="stylesheet" href="research.css?v=20261218">
+  <script src="script.js?v=20261218" defer></script>
 </head>
 <body>
-<a class="skip" href="#overview">Skip to content</a>
-<nav class="sidebar-nav" aria-label="Sections"><a href="#top">CableTac</a><a href="#overview">Overview</a><a href="#environment">Cable Routing</a><a href="#tactile">Visuo-Tactile Sensing</a><a href="#data">Data Collection</a><a href="#learning">Policy Learning</a><a href="#touch-comparison">With / Without Touch</a><a href="#compositional">Compositional Skills</a><a href="#calibration">Real-to-Sim Calibration</a></nav>
-<main id="top">
-<section class="hero">
-  <video class="hero-background" id="hero-video" autoplay muted playsinline loop preload="auto" poster="assets/routing-black.jpg" aria-label="Background cable-routing simulation"><source src="assets/routing-black.mp4" type="video/mp4"></video>
-  <div class="hero-overlay"></div>
-  <div class="hero-top"><a href="#environment">Videos</a><a href="#learning">Results</a></div>
-  <div class="hero-content">
-  <h1><span class="title-name">CableTac</span><br>Scalable Visuo-Tactile Learning<br class="desktop"> for Cable Routing</h1>
-  <p class="authors">Anonymous Authors</p><p class="submission">Anonymous review · Supplementary material</p>
-  <div class="hero-actions"><a class="button" href="#environment">Explore videos ↓</a><a class="button" href="#overview">Overview ↓</a></div>
-  </div>
-  <div class="hero-bottom"><span>Simulation · Visuo-tactile cable routing</span><button id="hero-toggle" type="button" aria-pressed="false">Play background</button></div>
-</section>
-<section class="section container" id="overview">
-  <div class="section-intro"><p class="eyebrow">The idea</p><h2>When does touch make a difference?</h2><p>Routing a cable demands both global shape control and precise local contact. CableTac makes it possible to study this interaction at scale: generate demonstrations in simulation, learn visuo-tactile policies, and improve them through reinforcement learning.</p></div>
-  <details class="abstract"><summary>Read the abstract <span>+</span></summary><p>Cable routing requires reasoning about both global cable geometry and local contact interactions, yet collecting large-scale visuo-tactile robot data is expensive. We present CableTac, a simulation and learning framework for scalable visuo-tactile cable manipulation. CableTac combines GPU-accelerated cable dynamics, general-purpose tactile simulation, and a full-scale replica of the ManipulationNet cable-routing benchmark. A demonstration-reuse engine expands fewer than 10 human demonstrations into more than 1,000 simulated trajectories, which we use to pretrain diffusion policies before reinforcement-learning post-training. Across three routing tasks, we find that policy performance improves with increasing amounts of generated data, while the value of tactile feedback is task dependent: tactile sensing provides little benefit for unconstrained round-peg routing, but improves success by 4.7 and 8.0 percentage points for Y- and U-clip insertion, where local contact is critical. RL post-training further improves success to 88.7% and 92.0% on Y- and U-clip routing. These results establish CableTac as a scalable testbed for studying when and how tactile feedback benefits linear-deformable-object manipulation.</p></details>
-  <figure class="paper-figure"><a href="assets/overview.jpg" target="_blank" rel="noopener"><img src="assets/overview.jpg" width="4661" height="1929" loading="lazy" alt="CableTac overview: visuo-tactile environment, data engine, policy learning, and an agent-assisted calibration loop."></a><figcaption><b>One connected pipeline.</b> High-fidelity simulation supports demonstration reuse and policy learning. Human-supervised calibration aligns the simulated scene, tactile response, and cable dynamics with real measurements.</figcaption></figure>
-</section>
-<section class="section tinted" id="environment"><div class="container">
-  <div class="section-heading"><span class="section-number">01</span><div><p class="eyebrow">Visuo-tactile environment</p><h2>Deformable cables. Contact-rich tasks.</h2></div></div>
-  <p class="section-lead">Newton VBD cable dynamics meet OmniTac tactile sensing in a full-scale replica of the ManipulationNet cable-management benchmark: Y-clip insertion, U-clip insertion, and routing around a round peg.</p>
-  <div class="tabs" role="group" aria-label="Select simulation scene"><button class="active" aria-pressed="true" data-scene="black">Black board</button><button aria-pressed="false" data-scene="blue">Blue board</button><button aria-pressed="false" data-scene="wood">Wood scene</button></div>
-  <figure class="video-card scene-card"><video id="scene-video" controls muted playsinline loop preload="none" poster="assets/routing-black.jpg" aria-label="Selected cable-routing simulation scene"><source src="assets/routing-black.mp4" type="video/mp4"></video><figcaption id="scene-caption">Black-board simulation · Visual and tactile observations during routing.</figcaption></figure>
-  <div class="three-col feature-row"><article><h3>GPU-accelerated dynamics</h3><p>Resolve cable bending and contact with Newton’s Vertex Block Descent solver.</p></article><article><h3>Controlled variation</h3><p>Vary fixture pose, scene appearance, and cable bending stiffness.</p></article><article><h3>Matched task geometry</h3><p>Use a common geometric reference for simulation and physical calibration.</p></article></div>
-  <figure class="paper-figure"><a href="assets/setup.jpg" target="_blank" rel="noopener"><img src="assets/setup.jpg" loading="lazy" alt="Routing setup, simulated scene variations, and cable configurations under different bending stiffnesses."></a><figcaption>Task geometry, scene variation, and cable bending stiffness. Click any paper figure to inspect it at full resolution.</figcaption></figure>
-  <div class="subsection-heading"><h3>Effect of Cable Bending Stiffness</h3><p>Different bending stiffnesses produce different cable shapes and deformation responses during manipulation. The comparison below illustrates this effect in simulation.</p></div>
-  <figure class="video-card"><video controls muted playsinline loop preload="none" poster="assets/demonstrations.jpg" aria-label="Comparison of cable behavior at different bending stiffnesses"><source src="assets/demonstrations.mp4" type="video/mp4"></video><figcaption><b>Effect of cable bending stiffness.</b> Simulated cable behavior across different bending stiffness settings.</figcaption></figure>
-  <div class="subsection-heading" id="tactile"><p class="eyebrow">OmniTac</p><h3>Visuo-Tactile Sensing</h3><p>Contact geometry, solver-derived normal load, and history-dependent shear are reconstructed separately from the sensor response. The same interaction supports tactile RGB, force maps, contact masks, and marker displacement fields.</p></div>
-  <div class="two-col tactile-videos"><figure class="video-card"><video controls muted playsinline loop preload="none" poster="assets/sensor-modalities.jpg?v=crop-2"><source src="assets/sensor-modalities.mp4?v=crop-2" type="video/mp4"></video><figcaption><b>Multiple sensing modalities.</b> Vision-based and non-vision-based tactile outputs.</figcaption></figure><figure class="video-card"><video controls muted playsinline loop preload="none" poster="assets/curved-sensors.jpg?v=crop-2"><source src="assets/curved-sensors.mp4?v=crop-2" type="video/mp4"></video><figcaption><b>Beyond flat surfaces.</b> Tactile response on curved sensor geometries.</figcaption></figure></div>
-  <figure class="paper-figure"><a href="assets/touch.jpg" target="_blank" rel="noopener"><img src="assets/touch.jpg" loading="lazy" alt="General tactile sensing and example routing outcomes with and without tactile feedback."></a><figcaption><b>Touch for cable manipulation.</b> General tactile representations provide local contact feedback during grasping and fixture engagement.</figcaption></figure>
-</div></section>
-<section class="section container" id="data">
-  <div class="section-heading"><span class="section-number">02</span><div><p class="eyebrow">Data engine</p><h2>Reuse demonstrations, re-simulate deformation.</h2></div></div>
-  <p class="section-lead">Object-centric replay transfers demonstrated end-effector motions relative to the task fixture. The simulator resolves the cable’s deformation and contact history; cable configurations are not rigidly copied.</p>
-  <div class="pipeline" aria-label="Data generation stages"><div><span>01</span><h3>Human demonstrations</h3><p>Task-relative motion</p></div><span class="flow-arrow">→</span><div><span>02</span><h3>Object-centric replay</h3><p>New fixture configurations</p></div><span class="flow-arrow">→</span><div><span>03</span><h3>Validated trajectories</h3><p>Task success + sensor validity</p></div></div>
-  <figure class="video-card scene-card"><video controls muted playsinline loop preload="none" poster="assets/replay.jpg"><source src="assets/replay.mp4" type="video/mp4"></video><figcaption><b>Generated rollouts.</b> Synchronized vision, tactile feedback, proprioception, and actions.</figcaption></figure>
-  <p class="note">Only successful, sensor-valid trajectories enter imitation training. Failed rollouts remain available for diagnosis.</p>
-</section>
-<section class="section tinted" id="learning"><div class="container">
-  <div class="section-heading"><span class="section-number">03</span><div><p class="eyebrow">Policy learning</p><h2>Pretrain from demonstrations.<br>Refine through interaction.</h2></div></div>
-  <p class="section-lead">DINOv3 visual features and a shared 1D tactile CNN are fused through cross-attention. A diffusion policy learns action chunks from demonstrations; DPPO then improves task return through simulated interaction.</p>
-  <figure class="paper-figure results-figure"><a href="assets/results.jpg" target="_blank" rel="noopener"><img src="assets/results.jpg" loading="lazy" alt="Experimental results: data scaling, comparison of pre-trained policies, and RL post-training success curves."></a><figcaption><b>Scaling data and policy performance.</b> Generated demonstrations improve learning; tactile gains depend on the task; RL post-training further improves clip routing. Pre-training error bars represent 95% Wilson confidence intervals.</figcaption></figure>
-  <div class="three-col result-cards"><article><span class="result-label">Y-clip · Pre-training</span><strong>+4.7 <small>pp</small></strong><p>65.33% with touch<br>60.67% without touch</p></article><article><span class="result-label">U-clip · Pre-training</span><strong>+8.0 <small>pp</small></strong><p>59.33% with touch<br>51.33% without touch</p></article><article><span class="result-label">Round peg · Pre-training</span><strong>≈100<small>%</small></strong><p>99.67% with touch<br>99.33% without touch</p></article></div>
-  <div class="takeaway"><span>Key finding</span><p>Touch helps most when local contact matters—not every routing task benefits equally.</p></div>
-  <div class="posttraining"><div><h3>After RL post-training</h3><p>Evaluated in simulation over 300 trials per task.</p></div><div><strong>88.67<small>%</small></strong><span>Y-clip · 266 / 300</span></div><div><strong>92.00<small>%</small></strong><span>U-clip · 276 / 300</span></div></div>
-  <details class="abstract"><summary>Evaluation context <span>+</span></summary><p>Pre-training compares DP, DP without touch, T-Rex-lite, ContactWorld-lite, and Wan prefix-2. DP variants and Wan use 300 trials per task; T-Rex-lite and ContactWorld-lite use 100. Lightweight baselines are adapted configurations, not reproductions of the complete published systems. Observations and controllers differ, and Wan’s Y-clip evaluation uses different seeds from DP. The comparison therefore characterizes the evaluated configurations rather than establishing a controlled ranking of the original methods. Curves show the post-training trajectory; the reported final evaluation counts above are separate.</p></details>
-</div></section>
-<section class="section container" id="touch-comparison">
-  <div class="section-heading"><h2>With and Without Tactile Feedback</h2></div>
-  <p class="section-lead">Paired simulated routing examples contrast policies with and without tactile feedback on Y- and U-clip tasks. The upper row shows the tactile policy; the lower row shows the vision-only policy. These qualitative examples illustrate contact-sensitive behavior alongside the aggregate evaluation above.</p>
-  <figure class="video-card scene-card"><video controls muted playsinline loop preload="none" poster="assets/tactile-comparison.jpg?v=media16"><source src="assets/tactile-comparison.mp4?v=media16" type="video/mp4"></video><figcaption><b>With tactile (top) / without tactile (bottom).</b> Simulation examples shown at 2× speed, as labeled in the recording.</figcaption></figure>
-</section>
-<section class="section container" id="compositional">
-  <div class="section-heading"><h2>Compositional Cable-Routing Skills</h2></div>
-  <p class="section-lead">Primitive skills are chained to finish compositional cable-routing tasks, with synchronized camera views and tactile observations.</p>
-  <figure class="video-card"><video controls muted playsinline preload="none" poster="assets/compositional-skills.jpg?v=5x-256" aria-label="Exploratory compositional cable-routing sequences in simulation at five times speed"><source src="assets/compositional-skills.mp4?v=5x-256" type="video/mp4"></video></figure>
-</section>
-<section class="section container" id="calibration">
-  <div class="section-heading"><span class="section-number">04</span><div><p class="eyebrow">Agent-assisted real-to-sim calibration</p><h2>Measure. Inspect. Update.</h2></div></div>
-  <p class="section-lead">A human-supervised calibration loop aligns scene and camera geometry, tactile appearance, marker response, and cable dynamics. Real recordings constrain simulator updates, which are inspected before acceptance.</p>
-  <figure class="paper-figure"><a href="assets/camera-alignment.png" target="_blank" rel="noopener"><img src="assets/camera-alignment.png" width="1920" height="1024" loading="lazy" alt="Real camera observations above and simulated views below, showing external, wrist-front, and wrist-back cameras."></a><figcaption><b>Scene and camera comparison.</b> Real observations (top) and simulated views (bottom) from the external, wrist-front, and wrist-back cameras. These static views support calibration; cable, gripper, and fixture states differ and are not physically aligned policy rollouts.</figcaption></figure>
-  <div class="three-col"><figure class="video-card"><video controls muted playsinline loop preload="none" poster="assets/calibration-rgb.jpg"><source src="assets/calibration-rgb.mp4" type="video/mp4"></video><figcaption><b>Tactile RGB</b><br>Compare simulated and measured sensor appearance.</figcaption></figure><figure class="video-card"><video controls muted playsinline loop preload="none" poster="assets/calibration-markers.jpg"><source src="assets/calibration-markers.mp4" type="video/mp4"></video><figcaption><b>Marker displacement</b><br>Inspect contact-induced deformation and shear response.</figcaption></figure><figure class="video-card"><video controls muted playsinline loop preload="none" poster="assets/calibration-cable.jpg"><source src="assets/calibration-cable.mp4" type="video/mp4"></video><figcaption><b>Cable dynamics</b><br>Use physical measurements to constrain bending behavior.</figcaption></figure></div>
-</section>
-<section class="closing"><div class="container"><p class="eyebrow">CableTac</p><h2>A testbed for understanding<br>when tactile feedback is useful.</h2><a class="button primary" href="#top">Back to top ↑</a></div></section>
-</main>
-<footer><div class="container"><span>CableTac · Anonymous supplementary material</span><span>No analytics · No third-party embeds</span></div></footer>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-nav" id="top">
+    <a class="wordmark" href="#top">CableTac</a>
+    <nav aria-label="Page navigation">
+      <a href="#routing">Routing</a><a href="#touch">Touch</a><a href="#method">Method</a><a href="#results">Results</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="masthead container">
+      <h1><span>CableTac:</span> Scalable Visuo-Tactile<br class="desktop-break"> Learning for Cable Routing</h1>
+      <p class="authors">Anonymous Authors</p>
+      <div class="hero-links"><a class="button" href="#routing">Watch the results</a><a class="button secondary" href="#method">Explore the method</a></div>
+    </section>
+
+    <section class="container showcase" id="routing" aria-label="Cable routing in simulation and the real world">
+      <div class="media-grid two-col">
+        <figure><h3>Simulation</h3><div class="video-frame hero-frame"><video controls muted playsinline loop preload="metadata" poster="assets/routing-black.jpg" data-autoplay aria-label="Cable routing in simulation"><source src="assets/routing-black.mp4" type="video/mp4"></video></div></figure>
+        <figure><h3>Real robot</h3><div class="video-frame hero-frame"><video controls muted playsinline loop preload="metadata" poster="assets/real-routing.jpg" data-autoplay aria-label="Recorded real-world Y-clip execution, five-times playback"><source src="assets/real-routing.mp4" type="video/mp4"></video></div></figure>
+      </div>
+      <p class="media-note">Learn in simulation. Route on real hardware.<span>Qualitative demonstrations · real recording at 5× speed.</span></p>
+    </section>
+
+    <section class="overview-band">
+      <div class="container overview">
+        <p>CableTac combines <strong>calibrated cable dynamics, tactile simulation, and demonstration reuse</strong> to learn precise routing skills—and study when touch complements vision.</p>
+        <dl class="highlights"><div><dt>3 × 3</dt><dd>cable types<br>and routing tasks</dd></div><div><dt>90 → 4,500</dt><dd>human sources to<br>generated trajectories</dd></div><div><dt>+9.0 pp</dt><dd>mean tactile gain<br>on Y-clip insertion</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="container section" id="touch">
+      <div class="section-heading"><h2>Seeing the cable. Feeling the contact.</h2><p>OmniTac captures local interaction through RGB, force maps, contact masks, and marker motion.</p></div>
+      <div class="media-grid two-col">
+        <figure><h3>Multiple tactile modalities</h3><div class="video-frame"><video controls muted playsinline loop preload="none" poster="assets/sensor-modalities.jpg" data-autoplay aria-label="RGB, force, mask, and marker outputs"><source src="assets/sensor-modalities.mp4" type="video/mp4"></video></div></figure>
+        <figure><h3>Flat and curved sensors</h3><div class="video-frame"><video controls muted playsinline loop preload="none" poster="assets/curved-sensors.jpg" data-autoplay aria-label="Contact simulation on curved sensors"><source src="assets/curved-sensors.mp4" type="video/mp4"></video></div></figure>
+      </div>
+    </section>
+
+    <section class="method-band section" id="method">
+      <div class="container">
+        <div class="section-heading"><h2>From a few demonstrations to learned skills.</h2></div>
+        <div class="method-tabs" role="tablist" aria-label="Learning pipeline">
+          <button id="tab-calibrate" role="tab" aria-selected="true" aria-controls="panel-calibrate" tabindex="0">Calibrate</button>
+          <button id="tab-generate" role="tab" aria-selected="false" aria-controls="panel-generate" tabindex="-1">Generate</button>
+          <button id="tab-learn" role="tab" aria-selected="false" aria-controls="panel-learn" tabindex="-1">Learn</button>
+        </div>
+        <div id="panel-calibrate" class="method-panel" role="tabpanel" aria-labelledby="tab-calibrate">
+          <div class="method-copy"><h3>Match the interaction.</h3><p>Real recordings guide human–agent calibration of cable dynamics and tactile response.</p><p class="minor">Measure. Inspect. Update.</p></div>
+          <div class="method-media"><video controls muted playsinline loop preload="none" poster="assets/calibration-cable.jpg" aria-label="Real and simulated cable calibration"><source src="assets/calibration-cable.mp4" type="video/mp4"></video></div>
+        </div>
+        <div id="panel-generate" class="method-panel" role="tabpanel" aria-labelledby="tab-generate" hidden>
+          <div class="method-copy"><h3>Reuse motion.<br>Re-simulate deformation.</h3><p>Replay demonstrations at new fixture poses. Successful trajectories become new sources, expanding coverage.</p><p class="minor">60 Hz replay · 20 Hz recording</p></div>
+          <div class="method-media"><video controls muted playsinline loop preload="none" poster="assets/replay.jpg" aria-label="Generated routing trajectories"><source src="assets/replay.mp4" type="video/mp4"></video></div>
+        </div>
+        <div id="panel-learn" class="method-panel" role="tabpanel" aria-labelledby="tab-learn" hidden>
+          <div class="method-copy"><h3>Pretrain.<br>Then refine.</h3><p>Diffusion policies fuse vision, proprioception, and touch. Reinforcement learning refines routing through interaction.</p><p class="minor">Gated fusion · Future-touch prediction · DPPO</p></div>
+          <div class="method-media illustration"><a href="assets/framework-2026.jpg" target="_blank" rel="noopener"><img src="assets/framework-2026.jpg" loading="lazy" alt="CableTac framework from calibrated simulation through data generation to policy learning"></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="results">
+      <div class="section-heading"><h2>When does touch help?</h2><p>Most on precise clip insertion and challenging fixture orientations. Less on simpler peg routing.</p></div>
+      <figure class="chart"><a href="assets/tactile-gains-2026.jpg" target="_blank" rel="noopener"><img src="assets/tactile-gains-2026.jpg" loading="lazy" width="2200" height="924" alt="Marker-policy success gains across cable types, fixtures, metrics, yaw, sensing inputs and initialization"></a><figcaption>Marker-policy gain over matched policies without touch. Mean ± SD over three training seeds.</figcaption></figure>
+      <details class="result-details"><summary>Data scaling</summary><figure class="chart"><a href="assets/data-scaling-2026.jpg" target="_blank" rel="noopener"><img src="assets/data-scaling-2026.jpg" loading="lazy" alt="Demonstration collection and marker-policy data scaling under loose and strict success criteria"></a><figcaption>Generated demonstrations improve policy success. Collection time excludes startup and idle time.</figcaption></figure></details>
+      <details class="result-details"><summary>Watch tactile / no-tactile examples</summary><figure class="comparison"><div class="video-frame"><video controls muted playsinline loop preload="none" poster="assets/tactile-comparison.jpg" aria-label="Qualitative tactile and vision-only policy comparison"><source src="assets/tactile-comparison.mp4" type="video/mp4"></video></div><figcaption>Earlier simulation examples: with touch above, without touch below; 2× playback. These clips are illustrative, not the trials underlying the chart.</figcaption></figure></details>
+    </section>
+
+    <section class="container section calibration-section" id="calibration">
+      <div class="section-heading"><h2>Grounded in real measurements.</h2><p>Inspect cable motion and sensor response side by side.</p></div>
+      <div class="media-grid three-col">
+        <figure><h3>Cable dynamics</h3><div class="video-frame"><video controls muted playsinline loop preload="none" poster="assets/calibration-cable.jpg" data-autoplay aria-label="Cable dynamics calibration"><source src="assets/calibration-cable.mp4" type="video/mp4"></video></div></figure>
+        <figure><h3>Tactile RGB</h3><div class="video-frame"><video controls muted playsinline loop preload="none" poster="assets/calibration-rgb.jpg" data-autoplay aria-label="Tactile RGB real and simulation comparison"><source src="assets/calibration-rgb.mp4" type="video/mp4"></video></div></figure>
+        <figure><h3>Marker motion</h3><div class="video-frame"><video controls muted playsinline loop preload="none" poster="assets/calibration-markers.jpg" data-autoplay aria-label="Marker motion real and simulation comparison"><source src="assets/calibration-markers.mp4" type="video/mp4"></video></div></figure>
+      </div>
+      <details class="result-details"><summary>More routing demonstrations</summary><div class="media-grid two-col extra-gallery"><figure><h3>Cable bending behavior</h3><video controls muted playsinline loop preload="none" poster="assets/demonstrations.jpg"><source src="assets/demonstrations.mp4" type="video/mp4"></video></figure><figure><h3>Composed routing</h3><video controls muted playsinline preload="none" poster="assets/compositional-skills.jpg"><source src="assets/compositional-skills.mp4" type="video/mp4"></video><figcaption>Exploratory simulation sequences · 5× playback.</figcaption></figure></div></details>
+    </section>
+  </main>
+  <footer class="container"><a href="#top">CableTac</a><p>Scalable visuo-tactile learning for cable routing.</p><span>Anonymous supplementary material</span></footer>
 </body>
 </html>

@@ -45,3 +45,23 @@ function currentSection() {
 window.addEventListener('scroll', currentSection, { passive: true });
 currentSection();
 update();
+
+const teaser = document.querySelector('#teaser');
+const chapters = document.querySelector('.chapters');
+const cues = [...chapters.querySelectorAll('button')];
+chapters.hidden = false;
+function jumpTo(seconds) {
+  teaser.currentTime = seconds;
+  teaser.play().catch(() => {});
+}
+cues.forEach(button => button.addEventListener('click', () => jumpTo(Number(button.dataset.time))));
+document.querySelector('a[href="#teaser"]').addEventListener('click', () => jumpTo(0));
+function markChapter() {
+  const current = cues.filter(button => Number(button.dataset.time) <= teaser.currentTime).pop();
+  for (const button of cues) {
+    if (button === current) button.setAttribute('aria-current', 'time');
+    else button.removeAttribute('aria-current');
+  }
+}
+teaser.addEventListener('timeupdate', markChapter);
+markChapter();

@@ -19,6 +19,6 @@ Run `python3 -m http.server 8080` in this directory, then open `http://localhost
 
 ## Content and scope
 
-The page follows the supplied latest manuscript and figures. Reported policy success rates are from simulation; real-world videos illustrate calibration and preliminary deployment. No repeated-trial hardware success rate is reported. Baseline limitations are stated in the evaluation context. Videos have no audio and have been transcoded without input metadata. Figures have been re-encoded without input metadata. No existing Git history is included.
+The page follows the supplied latest manuscript and figures. Reported policy success rates are from simulation; real-world videos illustrate calibration and preliminary deployment. No repeated-trial hardware success rate is reported. Baseline limitations are stated in the evaluation context. The 79-second teaser has instrumental music and starts muted. Supporting clips are silent. Figures have been re-encoded without input metadata. No existing Git history is included.
 
 Source files: `index.html`, `research.css`, `script.js`. Media are in `assets/`. The website does not distribute a PDF. Avoid adding real author metadata, contact details, source-code links, or analytics during review.
